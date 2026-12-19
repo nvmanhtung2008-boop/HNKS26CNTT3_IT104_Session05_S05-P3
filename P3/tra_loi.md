@@ -3,8 +3,8 @@ Câu 1
 |---|---|---|---|
 | `ban-link` | Merriweather 700 / Source Sans 3 400 / Source Sans 3 400 nghiêng giả| 6 | Trước hoặc song song: thẻ <link> nằm trong HTML nên được phát hiện sớm, lại có preconnect |
 |`ban-import`|Giống ban-link|6|Sau: trình duyệt chỉ thấy @import khi style.css đã tải và đọc xong|
-|`ban-import-sau`|Georgia / Arial / Arial nghiêng|1|@import nằm sau quy tắc body nên bị bỏ qua|
-|`ban-moi-kieu`|Merriweather 700 / Source Sans 3 400 / Source Sans 3 400|9|Trước hoặc song song, như `ban-link`|
+|`ban-import-sau`|Georgia / Arial / Arial nghiêng|0|@import nằm sau quy tắc body nên bị bỏ qua|
+|`ban-moi-kieu`|Merriweather 700 / Source Sans 3 400 / Source Sans 3 400 nghiêng thật|9|Trước hoặc song song, như `ban-link`|
 
 Câu 2
 |Bản|Đo lần 1| Đo lần 2| Mức mạng đã chọn|
@@ -25,5 +25,5 @@ Thông báo lỗi:@import are not allowed after any valid statement other than @
 
 Câu 4
 chọn `ban-link`
-1.Nhanh hơn rõ rệt so với các bản tải phông hợp lệ khác: Trên cùng mức mạng Slow 4G
-2.Đảm bảo tải phông chữ hợp lệ và không bị lỗi CSS
+Cùng tải 6 tệp phông như ban-import, nhưng ở Slow 4G ban-link chỉ khoảng 2600–2750 ms, còn ban-import khoảng 6950–7000 ms, chậm hơn hơn 2 lần. Lý do là thẻ <link> để trình duyệt thấy CSS Google ngay trong HTML và tải song song với style.css, còn @import phải đợi style.css tải xong mới bị phát hiện, thành một chuỗi nối tiếp.
+Cùng kiểu nhúng song song nhưng ban-link chỉ tải 6 tệp phông, còn ban-moi-kieu tải 9 tệp vì xin thừa nhiều độ đậm và cả bộ italic: khoảng 2600–2750 ms so với 3950–4100 ms. Với người xem 3G ở quê, ít tệp và ít byte hơn nghĩa là chữ hiện sớm hơn. Câu thơ ở ban-link dùng nghiêng giả nên nét chữ kém đẹp hơn một chút, nhưng đổi lại nhanh hơn rõ.
